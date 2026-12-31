@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+
+<title>AI-помощник по текстам — DeepSeek</title>
+<meta name="description" content="AI-помощник по текстовым файлам репозитория DeepSeek: ответы на вопросы по содержимому файлов.">
+<meta name="author" content="Рафаэль Алиев">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI-помощник по текстам — DeepSeek">
+<meta property="og:description" content="AI-помощник по текстовым файлам репозитория DeepSeek: ответы на вопросы по содержимому файлов.">
+<meta property="og:site_name" content="DeepSeek">
+<meta property="og:url" content="https://raliev866.github.io/DeepSeek/assistant.html">
+<link rel="canonical" href="https://raliev866.github.io/DeepSeek/assistant.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem('kshr-theme');
+  if (!savedTheme) savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  var savedFont = parseInt(localStorage.getItem('kshr-font') || '', 10);
+  if (savedFont >= 16 && savedFont <= 24) document.documentElement.style.setProperty('--reading-size', savedFont + 'px');
+} catch (error) {}
+</script>
+</head>
+<body class="simple-page assistant-shell" data-page="assistant">
+
+<header class="site-header">
+  
+  <a class="brand" href="index.html" aria-label="DeepSeek — на главную">
+    <span class="brand-mark" aria-hidden="true">DS</span>
+    <span class="brand-text">DeepSeek</span>
+  </a>
+  <div class="header-actions">
+    <a class="icon-button" href="assistant.html" aria-label="AI-помощник по текстам" title="AI-помощник по текстам" aria-current="page"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/><path d="M5 15l.8 2.2L8 18l-2.2.8L5 21l-.8-2.2L2 18l2.2-.8L5 15Z"/></svg></a>
+    <button class="icon-button" id="themeButton" type="button" aria-label="Переключить тему" title="Переключить тему"><svg class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <button class="icon-button text-button" id="fontDecrease" type="button" aria-label="Уменьшить шрифт" title="Уменьшить шрифт">A−</button>
+    <button class="icon-button text-button" id="fontIncrease" type="button" aria-label="Увеличить шрифт" title="Увеличить шрифт">A+</button>
+  </div>
+</header>
+<main class="assistant-page" id="content">
+  <header class="page-header">
+    <p class="eyebrow">DeepSeek · тексты</p>
+    <h1 class="page-title">AI-помощник по текстам</h1>
+    <p class="page-meta">Отвечает на вопросы по текстовым файлам репозитория. Ключ DeepSeek хранится только в этом браузере.</p>
+  </header>
+
+  <section class="assistant-connect" id="assistantConnect" aria-label="Подключение DeepSeek">
+    <div class="assistant-connect-head">
+      <h2>DeepSeek API</h2>
+      <span class="assistant-status" id="assistantKeyStatus">Ключ не подключён</span>
+    </div>
+    <p class="assistant-connect-text">Ключ отправляется напрямую в <code>api.deepseek.com</code> и не попадает на сайт. Он хранится в localStorage этого браузера.</p>
+    <form class="assistant-key-form" id="assistantKeyForm">
+      <label class="sr-only" for="assistantKeyInput">API-ключ DeepSeek</label>
+      <input id="assistantKeyInput" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+      <button class="button button-primary" type="submit" id="assistantKeySave">Сохранить</button>
+      <button class="button" type="button" id="assistantKeyReplace" hidden>Заменить ключ</button>
+      <button class="button" type="button" id="assistantKeyForget" hidden>Забыть</button>
+    </form>
+    <p class="assistant-key-note" id="assistantKeyNote"></p>
+  </section>
+
+  <section class="assistant-chat" aria-label="Чат с AI-помощником">
+    <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
+    <div class="assistant-suggestions" id="assistantSuggestions">
+      <button type="button" class="chip" data-question="Что есть в репозитории?">Что есть в репозитории?</button>
+      <button type="button" class="chip" data-question="Кратко перескажи документы">Кратко перескажи документы</button>
+      <button type="button" class="chip" data-question="Найди нужный фрагмент">Найди нужный фрагмент</button>
+      <button type="button" class="chip" data-question="О чём этот текст?">О чём этот текст?</button>
+    </div>
+    <form class="assistant-form" id="assistantForm">
+      <label class="sr-only" for="assistantInput">Вопрос по книге</label>
+      <textarea id="assistantInput" rows="2" placeholder="Спросите о текстах репозитория..." disabled></textarea>
+      <button class="button button-primary" type="submit" id="assistantSend" disabled>Отправить</button>
+    </form>
+    <p class="assistant-disclaimer">Ответы основаны на текстовых файлах репозитория и носят информационный характер; они не заменяют консультацию врача.</p>
+    <div class="assistant-actions">
+      <button class="link-button" type="button" id="assistantClear">Очистить чат</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+  <p>© 2026 Рафаэль Алиев · «DeepSeek»</p>
+  <p><a href="https://github.com/raliev866/DeepSeek" rel="noopener">Исходный текст на GitHub</a></p>
+</footer>
+</main>
+<script src="assets/app.js" defer></script>
+<script src="assets/marked.min.js" defer></script>
+<script src="assets/purify.min.js" defer></script>
+<script src="assets/assistant.js" defer></script>
+</body>
+</html>

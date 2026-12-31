@@ -1,0 +1,15 @@
+{
+  "name": "deepseek-ai-site",
+  "private": true,
+  "type": "module",
+  "description": "Static site and AI index builder for the DeepSeek repository texts",
+  "scripts": {
+    "build": "node build-ai-index.mjs",
+    "build:ai": "node build-ai-index.mjs",
+    "build:site": "node build-site.mjs"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.2",
+    "marked": "^12.0.0"
+  }
+}

@@ -1,0 +1,31 @@
+name: AI index
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build AI index
+        run: node tools/build-ai-index.mjs
+      - name: Commit index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- docs/assets/ai-index.json; then
+            echo "AI index is up to date"
+          else
+            git add docs/assets/ai-index.json
+            git commit -m "Обновление AI-индекса"
+            git push
+          fi

@@ -1,0 +1,4 @@
+- insert:
+    - id: book-ai
+      name: '@local/book-ai'
+      config: {}

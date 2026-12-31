@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<base href="/DeepSeek/">
+<title>Страница не найдена — DeepSeek</title>
+<meta name="description" content="Страница не найдена.">
+<meta name="author" content="Рафаэль Алиев">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Страница не найдена — DeepSeek">
+<meta property="og:description" content="Страница не найдена.">
+<meta property="og:site_name" content="DeepSeek">
+
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+try {
+  var savedTheme = localStorage.getItem('kshr-theme');
+  if (!savedTheme) savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  var savedFont = parseInt(localStorage.getItem('kshr-font') || '', 10);
+  if (savedFont >= 16 && savedFont <= 24) document.documentElement.style.setProperty('--reading-size', savedFont + 'px');
+} catch (error) {}
+</script>
+</head>
+<body class="simple-page error-page" data-page="404">
+
+<header class="site-header">
+  
+  <a class="brand" href="index.html" aria-label="DeepSeek — на главную">
+    <span class="brand-mark" aria-hidden="true">DS</span>
+    <span class="brand-text">DeepSeek</span>
+  </a>
+  <div class="header-actions">
+    <a class="icon-button" href="assistant.html" aria-label="AI-помощник по текстам" title="AI-помощник по текстам"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/><path d="M5 15l.8 2.2L8 18l-2.2.8L5 21l-.8-2.2L2 18l2.2-.8L5 15Z"/></svg></a>
+    <button class="icon-button" id="themeButton" type="button" aria-label="Переключить тему" title="Переключить тему"><svg class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <button class="icon-button text-button" id="fontDecrease" type="button" aria-label="Уменьшить шрифт" title="Уменьшить шрифт">A−</button>
+    <button class="icon-button text-button" id="fontIncrease" type="button" aria-label="Увеличить шрифт" title="Увеличить шрифт">A+</button>
+  </div>
+</header>
+<main class="error-page" id="content">
+  <p class="eyebrow">404</p>
+  <h1>Страница не найдена</h1>
+  <p>Возможно, ссылка устарела или в адресе опечатка.</p>
+  <p><a class="button button-primary" href="index.html">К содержанию</a></p>
+  <footer class="site-footer">
+  <p>© 2026 Рафаэль Алиев · «DeepSeek»</p>
+  <p><a href="https://github.com/raliev866/DeepSeek" rel="noopener">Исходный текст на GitHub</a></p>
+</footer>
+</main>
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>
